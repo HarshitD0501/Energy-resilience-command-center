@@ -40,8 +40,8 @@ httpx==0.28.1
 # Testing
 pytest==8.3.4
 
-# --- Optional adapters (only needed when swapping in real infra via docker-compose) ---
-# psycopg[binary]==3.2.3          # Postgres/PostGIS driver
-# neo4j==5.27.0                   # Neo4j graph adapter
-# confluent-kafka==2.7.0         # Kafka/Redpanda event bus adapter
-# redis==5.2.1                    # Redis cache/queue
+# --- Infra adapters (active: full Docker stack — Postgres/PostGIS, Neo4j, Kafka) ---
+psycopg[binary]==3.2.3            # Postgres/PostGIS driver
+neo4j==5.27.0                     # Neo4j graph adapter
+confluent-kafka==2.7.0            # Kafka/Redpanda event bus adapter
+# redis==5.2.1                    # Redis cache/queue (unused; enable if adopted)

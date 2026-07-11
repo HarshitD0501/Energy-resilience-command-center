@@ -6,11 +6,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Install dependencies first for better layer caching.
+# Install dependencies first for better layer caching. Infra adapters
+# (psycopg/neo4j/confluent-kafka) are pinned in requirements.txt for the full stack.
 COPY backend/requirements.txt backend/requirements.txt
-RUN pip install --no-cache-dir -r backend/requirements.txt \
-    # Optional infra adapters (uncomment matching services in docker-compose):
-    && pip install --no-cache-dir "psycopg[binary]==3.2.3" || true
+RUN pip install --no-cache-dir -r backend/requirements.txt
 
 # Copy the application and the static dashboard.
 COPY backend backend

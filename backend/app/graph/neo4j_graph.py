@@ -63,8 +63,14 @@ class Neo4jGraph(KnowledgeGraph):
                 "MATCH (route)-[:REL {relation:'passes_through'}]->(c:Entity {id:$id}) "
                 "MATCH (route)-[:REL {relation:'delivers_to'}]->(d) RETURN DISTINCT d.id AS id",
                 id=chokepoint_id)]
+            # Suppliers feeding the affected routes (parity with NetworkxGraph): each
+            # route -[:originates_from]-> its origin supplier.
+            suppliers = [r["id"] for r in session.run(
+                "MATCH (route)-[:REL {relation:'passes_through'}]->(c:Entity {id:$id}) "
+                "MATCH (route)-[:REL {relation:'originates_from'}]->(s) RETURN DISTINCT s.id AS id",
+                id=chokepoint_id)]
         return {"chokepoint": chokepoint_id, "routes": sorted(routes),
-                "destinations": sorted(dests), "suppliers": []}
+                "destinations": sorted(dests), "suppliers": sorted(suppliers)}
 
     def clear(self) -> None:
         with self._driver.session() as session:
