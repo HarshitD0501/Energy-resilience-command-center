@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: energy-resilience
+  labels:
+    app: energy-resilience
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: energy-resilience
+  template:
+    metadata:
+      labels:
+        app: energy-resilience
+    spec:
+      containers:
+        - name: backend
+          image: energy-resilience:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: energy-config
+            - secretRef:
+                name: energy-secrets
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1"
+              memory: "512Mi"

@@ -1,0 +1,62 @@
+# Optional full-infra stack. The platform runs fine WITHOUT this (embedded mode);
+# use compose to exercise the real Postgres/PostGIS, Neo4j, and Redpanda/Kafka
+# adapters. Bring up only what you need.
+#
+#   docker compose up backend                     # backend on SQLite + in-process infra
+#   docker compose up                             # full stack (Postgres/Neo4j/Kafka)
+version: "3.9"
+
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Point at the real services below (uncomment to activate):
+      # DATABASE_URL: postgresql+psycopg://energy:energy@postgres:5432/energy
+      # GRAPH_BACKEND: neo4j
+      # NEO4J_URI: bolt://neo4j:7687
+      # BUS_BACKEND: kafka
+      # KAFKA_BROKERS: redpanda:9092
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: energy
+      POSTGRES_PASSWORD: energy
+      POSTGRES_DB: energy
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  neo4j:
+    image: neo4j:5
+    environment:
+      NEO4J_AUTH: neo4j/energygraph
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+
+  redpanda:
+    image: redpandadata/redpanda:latest
+    command:
+      - redpanda start
+      - --overprovisioned
+      - --smp 1
+      - --memory 512M
+      - --kafka-addr PLAINTEXT://0.0.0.0:9092
+      - --advertise-kafka-addr PLAINTEXT://redpanda:9092
+    ports:
+      - "9092:9092"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:

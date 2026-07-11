@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Energy Resilience Command Center</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">ER</div>
+        <div>
+          <p>Energy Resilience</p>
+          <span>Command Center</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#risk" class="active">Risk Map</a>
+        <a href="#scenario">Scenario</a>
+        <a href="#procurement">Procurement</a>
+        <a href="#reserve">SPR Planner</a>
+        <a href="#brief">Executive Brief</a>
+        <a href="#audit">Audit Log</a>
+      </nav>
+
+      <div class="freshness">
+        <span>Data freshness</span>
+        <strong id="freshness">6 min ago</strong>
+      </div>
+
+      <form class="login" id="login-form">
+        <span>Approver sign-in</span>
+        <input id="login-user" type="text" placeholder="username" autocomplete="username" value="approver" />
+        <input id="login-pass" type="password" placeholder="password" autocomplete="current-password" />
+        <button id="login-btn" type="submit" class="secondary">Sign in</button>
+        <small id="login-status">Not signed in</small>
+      </form>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">India crude import exposure</p>
+          <h1>Strait of Hormuz disruption workflow</h1>
+        </div>
+        <div class="topbar-actions">
+          <span id="conn" class="conn-pill" data-state="offline">Offline (local mock)</span>
+          <button id="rerun-button" type="button">Run 14-day scenario</button>
+          <button id="brief-button" type="button" class="secondary">Generate brief</button>
+        </div>
+      </header>
+
+      <section class="metric-grid" aria-label="Operational summary">
+        <article class="metric high">
+          <span>Hormuz risk</span>
+          <strong id="risk-score">86</strong>
+          <small>High confidence escalation</small>
+        </article>
+        <article class="metric">
+          <span>Affected imports</span>
+          <strong id="affected-imports">43%</strong>
+          <small>Persian Gulf dependent flow</small>
+        </article>
+        <article class="metric">
+          <span>Supply gap</span>
+          <strong id="supply-gap">11.2 mb</strong>
+          <small>14-day modeled shortfall</small>
+        </article>
+        <article class="metric">
+          <span>Decision clock</span>
+          <strong id="decision-clock">06:00</strong>
+          <small>Recommended review cadence</small>
+        </article>
+      </section>
+
+      <section id="risk" class="panel map-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Digital twin</p>
+            <h2>Route, chokepoint, and refinery exposure</h2>
+          </div>
+          <span class="status-pill">Human approval required</span>
+        </div>
+        <div class="map-shell">
+          <canvas id="route-map" width="1200" height="560" aria-label="Supply chain map"></canvas>
+          <div class="map-legend">
+            <span><i class="risk-dot"></i> High-risk chokepoint</span>
+            <span><i class="route-line"></i> Active crude route</span>
+            <span><i class="node-dot"></i> Refinery or port</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="scenario" class="two-column">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Scenario engine</p>
+              <h2>14-day partial closure impact</h2>
+            </div>
+          </div>
+          <div class="control-grid">
+            <label>
+              Disruption severity
+              <input id="severity" type="range" min="30" max="90" value="62" />
+            </label>
+            <label>
+              Duration
+              <select id="duration">
+                <option value="7">7 days</option>
+                <option value="14" selected>14 days</option>
+                <option value="30">30 days</option>
+              </select>
+            </label>
+          </div>
+          <div class="impact-list" id="scenario-results"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Risk intelligence</p>
+              <h2>Evidence-backed alert</h2>
+            </div>
+          </div>
+          <div class="alert-card">
+            <strong>Hormuz maritime escalation</strong>
+            <p>Risk score increased after correlated maritime alert, crude price movement, and AIS congestion near the corridor.</p>
+          </div>
+          <ul class="evidence-list" id="evidence-list"></ul>
+        </article>
+      </section>
+
+      <section id="procurement" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Procurement optimization</p>
+            <h2>Ranked alternate suppliers and routes</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Supplier route</th>
+                <th>Compatibility</th>
+                <th>Delay</th>
+                <th>Cost premium</th>
+                <th>Risk</th>
+                <th>Recommendation</th>
+              </tr>
+            </thead>
+            <tbody id="procurement-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="reserve" class="two-column">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Strategic reserve</p>
+              <h2>Drawdown plan</h2>
+            </div>
+          </div>
+          <div class="reserve-card">
+            <div>
+              <span>Recommended release</span>
+              <strong id="release-rate">1.1 mb/day</strong>
+            </div>
+            <div>
+              <span>Reserve coverage</span>
+              <strong id="reserve-coverage">9 days</strong>
+            </div>
+          </div>
+          <div class="bar-chart" id="reserve-chart"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Recommendation orchestrator</p>
+              <h2>Action queue</h2>
+            </div>
+          </div>
+          <ol class="action-list" id="action-list"></ol>
+        </article>
+      </section>
+
+      <section id="brief" class="panel brief-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Briefing agent</p>
+            <h2>Executive crisis response brief</h2>
+          </div>
+          <button id="copy-brief" type="button" class="secondary">Copy brief</button>
+        </div>
+        <pre id="brief-output"></pre>
+        <ul class="agent-activity" id="agent-activity" aria-label="Agent activity"></ul>
+      </section>
+
+      <section id="audit" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Governance</p>
+            <h2>Audit and explainability log</h2>
+          </div>
+        </div>
+        <div class="audit-log" id="audit-log"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

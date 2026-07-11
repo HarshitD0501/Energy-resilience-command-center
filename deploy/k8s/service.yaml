@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: energy-resilience
+  labels:
+    app: energy-resilience
+spec:
+  type: ClusterIP
+  selector:
+    app: energy-resilience
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8000
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: energy-config
+data:
+  GRAPH_BACKEND: "networkx"
+  BUS_BACKEND: "inprocess"
+  INGESTION_ENABLED: "true"
+  LLM_MODEL: "claude-opus-4-8"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: energy-secrets
+type: Opaque
+stringData:
+  # Replace in a real cluster (use a sealed secret / external secrets operator).
+  JWT_SECRET: "change-me-in-production"
+  ANTHROPIC_API_KEY: ""
+  DATABASE_URL: ""

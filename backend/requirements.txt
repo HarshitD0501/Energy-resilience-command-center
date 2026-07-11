@@ -1,0 +1,47 @@
+# Energy Supply Chain Resilience Platform — backend dependencies
+# All pip-installable; no external infra required for the default (embedded) run mode.
+
+# Web framework + server
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20          # OAuth2 form login
+
+# Data models / validation
+pydantic==2.10.4
+pydantic-settings==2.7.1
+
+# Persistence (SQLite by default; Postgres when DATABASE_URL is set)
+SQLAlchemy==2.0.36
+alembic==1.14.0
+
+# Knowledge graph (embedded); Neo4j adapter is optional
+networkx==3.4.2
+
+# Ingestion scheduler
+APScheduler==3.11.0
+
+# RAG retrieval (embedded TF-IDF vector index)
+scikit-learn==1.6.0
+numpy==2.2.1
+
+# Auth (bcrypt used directly; passlib is unmaintained and breaks on bcrypt 5.x)
+bcrypt==5.0.0
+pyjwt==2.10.1
+
+# Observability
+prometheus-client==0.21.1
+
+# LLM (real Anthropic calls; flows degrade gracefully if unavailable)
+anthropic==0.42.0
+
+# HTTP client (used by real connector implementations + tests)
+httpx==0.28.1
+
+# Testing
+pytest==8.3.4
+
+# --- Optional adapters (only needed when swapping in real infra via docker-compose) ---
+# psycopg[binary]==3.2.3          # Postgres/PostGIS driver
+# neo4j==5.27.0                   # Neo4j graph adapter
+# confluent-kafka==2.7.0         # Kafka/Redpanda event bus adapter
+# redis==5.2.1                    # Redis cache/queue
